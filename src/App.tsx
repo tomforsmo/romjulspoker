@@ -1329,8 +1329,8 @@ const payoutsList = useMemo(() => {
         </div>
       </header>
 
-      {/* HOVEDINNHOLD */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+     {/* HOVEDINNHOLD */}
+      <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4">
         {/* ================================================================== */}
         {/* FANE 1: DASHBOARD / KLOKKE-VISNING                                 */}
         {/* ================================================================== */}
@@ -1427,7 +1427,7 @@ const payoutsList = useMemo(() => {
                 </div>
 
                 {/* SELVE NEDTELLINGSKLOKKEN */}
-                <div className="my-6 sm:my-10 text-center relative z-10">
+               <div className="my-3 sm:my-5 text-center relative z-10">
                   <div
                     className={`font-mono font-black tracking-tight leading-none select-none transition-colors duration-300 text-7xl sm:text-8xl md:text-9xl ${
                       currentLevel?.isBreak
@@ -1505,7 +1505,7 @@ const payoutsList = useMemo(() => {
                 </div>
 
                 {/* KONTROLLKNAPPER FOR KLOKKE */}
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3 relative z-10">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-3 relative z-10">
                   <button
                     onClick={() => handleChangeLevel(-1)}
                     disabled={state.currentLevelIndex === 0}
