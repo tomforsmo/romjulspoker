@@ -1218,7 +1218,7 @@ const payoutsList = useMemo(() => {
       {/* TOPPBAR / HEADER */}
 
       <header className="bg-slate-900/90 border-b border-slate-800/90 sticky top-0 z-30 backdrop-blur-md">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">          
+      <div className="max-w-full mx-auto px-4 sm:px-6 py-2.5 flex flex-nowrap items-center justify-between gap-3">          
         {/* Logo & Turneringsnavn */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/50 border border-emerald-400/30">
@@ -1329,8 +1329,8 @@ const payoutsList = useMemo(() => {
         </div>
       </header>
 
-     {/* HOVEDINNHOLD */}
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4">
+{/* HOVEDINNHOLD */}
+      <main className="flex-1 w-full mx-auto px-4 sm:px-6 py-4">
         {/* ================================================================== */}
         {/* FANE 1: DASHBOARD / KLOKKE-VISNING                                 */}
         {/* ================================================================== */}
