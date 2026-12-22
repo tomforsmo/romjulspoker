@@ -43,16 +43,16 @@ const BLIND_TEMPLATES = {
       { id: 't1', isBreak: false, sb: 25, bb: 50, ante: 0, duration: 12 },
       { id: 't2', isBreak: false, sb: 50, bb: 100, ante: 0, duration: 12 },
       { id: 't3', isBreak: false, sb: 75, bb: 150, ante: 0, duration: 12 },
-      { id: 't4', isBreak: false, sb: 100, bb: 200, ante: 25, duration: 12 },
-      { id: 'tb1', isBreak: true, label: 'Pause / Chip-race 25', duration: 10 },
-      { id: 't5', isBreak: false, sb: 150, bb: 300, ante: 50, duration: 12 },
-      { id: 't6', isBreak: false, sb: 200, bb: 400, ante: 50, duration: 12 },
-      { id: 't7', isBreak: false, sb: 300, bb: 600, ante: 75, duration: 12 },
-      { id: 't8', isBreak: false, sb: 400, bb: 800, ante: 100, duration: 12 },
-      { id: 't9', isBreak: false, sb: 600, bb: 1200, ante: 150, duration: 12 },
-      { id: 't10', isBreak: false, sb: 1000, bb: 2000, ante: 250, duration: 12 },
-      { id: 't11', isBreak: false, sb: 1500, bb: 3000, ante: 400, duration: 12 },
-      { id: 't12', isBreak: false, sb: 2500, bb: 5000, ante: 500, duration: 12 }
+      { id: 't4', isBreak: false, sb: 100, bb: 200, ante: 0, duration: 12 },
+      { id: 'tb1', isBreak: true, label: 'Pause / Chip-race 0', duration: 10 },
+      { id: 't5', isBreak: false, sb: 150, bb: 300, ante: 0, duration: 12 },
+      { id: 't6', isBreak: false, sb: 200, bb: 400, ante: 0, duration: 12 },
+      { id: 't7', isBreak: false, sb: 300, bb: 600, ante: 0, duration: 12 },
+      { id: 't8', isBreak: false, sb: 400, bb: 800, ante: 0, duration: 12 },
+      { id: 't9', isBreak: false, sb: 600, bb: 1200, ante: 0, duration: 12 },
+      { id: 't10', isBreak: false, sb: 1000, bb: 2000, ante: 0, duration: 12 },
+      { id: 't11', isBreak: false, sb: 1500, bb: 3000, ante: 0, duration: 12 },
+      { id: 't12', isBreak: false, sb: 2500, bb: 5000, ante: 0, duration: 12 }
     ]
   },
   standard: {
@@ -63,60 +63,63 @@ const BLIND_TEMPLATES = {
       { id: 's1', isBreak: false, sb: 25, bb: 50, ante: 0, duration: 20 },
       { id: 's2', isBreak: false, sb: 50, bb: 100, ante: 0, duration: 20 },
       { id: 's3', isBreak: false, sb: 75, bb: 150, ante: 0, duration: 20 },
-      { id: 's4', isBreak: false, sb: 100, bb: 200, ante: 25, duration: 20 },
+      { id: 's4', isBreak: false, sb: 100, bb: 200, ante: 0, duration: 20 },
       { id: 'sb1', isBreak: true, label: 'Pause (15 min)', duration: 15 },
-      { id: 's5', isBreak: false, sb: 150, bb: 300, ante: 25, duration: 20 },
-      { id: 's6', isBreak: false, sb: 200, bb: 400, ante: 50, duration: 20 },
-      { id: 's7', isBreak: false, sb: 250, bb: 500, ante: 50, duration: 20 },
-      { id: 's8', isBreak: false, sb: 300, bb: 600, ante: 75, duration: 20 },
+      { id: 's5', isBreak: false, sb: 150, bb: 300, ante: 0, duration: 20 },
+      { id: 's6', isBreak: false, sb: 200, bb: 400, ante: 0, duration: 20 },
+      { id: 's7', isBreak: false, sb: 250, bb: 500, ante: 0, duration: 20 },
+      { id: 's8', isBreak: false, sb: 300, bb: 600, ante: 0, duration: 20 },
       { id: 'sb2', isBreak: true, label: 'Pause / Chip-race 25', duration: 10 },
-      { id: 's9', isBreak: false, sb: 400, bb: 800, ante: 100, duration: 20 },
-      { id: 's10', isBreak: false, sb: 500, bb: 1000, ante: 100, duration: 20 },
-      { id: 's11', isBreak: false, sb: 600, bb: 1200, ante: 200, duration: 20 },
-      { id: 's12', isBreak: false, sb: 800, bb: 1600, ante: 200, duration: 20 },
-      { id: 's13', isBreak: false, sb: 1000, bb: 2000, ante: 300, duration: 20 },
-      { id: 's14', isBreak: false, sb: 1500, bb: 3000, ante: 400, duration: 20 },
-      { id: 's15', isBreak: false, sb: 2000, bb: 4000, ante: 500, duration: 20 }
+      { id: 's9', isBreak: false, sb: 400, bb: 800, ante: 0, duration: 20 },
+      { id: 's10', isBreak: false, sb: 500, bb: 1000, ante: 0, duration: 20 },
+      { id: 's11', isBreak: false, sb: 600, bb: 1200, ante: 0, duration: 20 },
+      { id: 's12', isBreak: false, sb: 800, bb: 1600, ante: 0, duration: 20 },
+      { id: 's13', isBreak: false, sb: 1000, bb: 2000, ante: 0, duration: 20 },
+      { id: 's14', isBreak: false, sb: 1500, bb: 3000, ante: 0, duration: 20 },
+      { id: 's15', isBreak: false, sb: 2000, bb: 4000, ante: 0, duration: 20 }
     ]
   },
   deepstack: {
-    name: 'Deepstack (30 min)',
+    name: 'Romjulspoker (30 min)',
     startStack: 30000,
     buyIn: 1000,
     levels: [
-      { id: 'd1', isBreak: false, sb: 50, bb: 100, ante: 0, duration: 30 },
-      { id: 'd2', isBreak: false, sb: 75, bb: 150, ante: 0, duration: 30 },
-      { id: 'd3', isBreak: false, sb: 100, bb: 200, ante: 25, duration: 30 },
-      { id: 'd4', isBreak: false, sb: 150, bb: 300, ante: 50, duration: 30 },
-      { id: 'db1', isBreak: true, label: 'Pause (15 min)', duration: 15 },
-      { id: 'd5', isBreak: false, sb: 200, bb: 400, ante: 50, duration: 30 },
-      { id: 'd6', isBreak: false, sb: 250, bb: 500, ante: 75, duration: 30 },
-      { id: 'd7', isBreak: false, sb: 300, bb: 600, ante: 100, duration: 30 },
-      { id: 'd8', isBreak: false, sb: 400, bb: 800, ante: 100, duration: 30 },
-      { id: 'db2', isBreak: true, label: 'Middagspause (30 min)', duration: 30 },
-      { id: 'd9', isBreak: false, sb: 500, bb: 1000, ante: 100, duration: 30 },
-      { id: 'd10', isBreak: false, sb: 600, bb: 1200, ante: 200, duration: 30 },
-      { id: 'd11', isBreak: false, sb: 800, bb: 1600, ante: 200, duration: 30 },
-      { id: 'd12', isBreak: false, sb: 1000, bb: 2000, ante: 300, duration: 30 },
-      { id: 'd13', isBreak: false, sb: 1500, bb: 3000, ante: 500, duration: 30 },
-      { id: 'd14', isBreak: false, sb: 2000, bb: 4000, ante: 500, duration: 30 }
+      { id: 'd1', isBreak: false, sb: 50, bb: 100, ante: 0, duration: 20 },
+      { id: 'd2', isBreak: false, sb: 100, bb: 200, ante: 0, duration: 20 },
+      { id: 'd3', isBreak: false, sb: 150, bb: 300, ante: 0, duration: 20 },
+      { id: 'd4', isBreak: false, sb: 200, bb: 400, ante: 0, duration: 20 },
+      { id: 'd5', isBreak: false, sb: 250, bb: 500, ante: 0, duration: 20 },
+      { id: 'd6', isBreak: false, sb: 300, bb: 600, ante: 0, duration: 20 },
+      { id: 'db1', isBreak: true, label: 'Slutt på rebuy (20 min)', duration: 20 },
+      { id: 'd7', isBreak: false, sb: 300, bb: 600, ante: 0, duration: 20 },
+      { id: 'd8', isBreak: false, sb: 500, bb: 1000, ante: 0, duration: 20 },
+      { id: 'd9', isBreak: false, sb: 600, bb: 1200, ante: 0, duration: 20 },
+      { id: 'd10', isBreak: false, sb: 800, bb: 1600, ante: 0, duration: 20 },
+      { id: 'd11', isBreak: false, sb: 900, bb: 1600, ante: 0, duration: 15 },
+      { id: 'd12', isBreak: false, sb: 1000, bb: 2000, ante: 0, duration: 15 },
+      { id: 'd13', isBreak: false, sb: 1500, bb: 3000, ante: 0, duration: 15 },
+      { id: 'd14', isBreak: false, sb: 2000, bb: 4000, ante: 0, duration: 15 },
+      { id: 'd15', isBreak: false, sb: 3000, bb: 6000, ante: 0, duration: 15 },
+      { id: 'd16', isBreak: false, sb: 4000, bb: 8000, ante: 0, duration: 10 },
+      { id: 'd17', isBreak: false, sb: 5000, bb: 10000, ante: 0, duration: 10 },
+      { id: 'd18', isBreak: false, sb: 2000, bb: 4000, ante: 0, duration: 10 }
     ]
   }
 };
 
 const INITIAL_PLAYERS = [
-  { id: 'p1', name: 'Magnus Carlsen', status: 'active', tableId: 't1', seat: 1, reEntries: 0, finishRank: null },
-  { id: 'p2', name: 'Espen Uhlen Jørstad', status: 'active', tableId: 't1', seat: 2, reEntries: 0, finishRank: null },
-  { id: 'p3', name: 'Annette Obrestad', status: 'active', tableId: 't1', seat: 3, reEntries: 0, finishRank: null },
-  { id: 'p4', name: 'Johnny Lodden', status: 'active', tableId: 't1', seat: 4, reEntries: 0, finishRank: null },
-  { id: 'p5', name: 'Thor Hansen', status: 'active', tableId: 't2', seat: 1, reEntries: 0, finishRank: null },
-  { id: 'p6', name: 'Felix Stephensen', status: 'active', tableId: 't2', seat: 2, reEntries: 0, finishRank: null },
-  { id: 'p7', name: 'Kayhan Mokri', status: 'active', tableId: 't2', seat: 3, reEntries: 0, finishRank: null },
-  { id: 'p8', name: 'Ola Amundsgård', status: 'active', tableId: 't2', seat: 4, reEntries: 0, finishRank: null }
+  { id: 'p1', name: 'Tor Erik', status: 'active', tableId: 't1', seat: 1, reEntries: 0, finishRank: null },
+  { id: 'p2', name: 'Lasse', status: 'active', tableId: 't1', seat: 2, reEntries: 0, finishRank: null },
+  { id: 'p3', name: 'Tom', status: 'active', tableId: 't1', seat: 3, reEntries: 0, finishRank: null },
+  { id: 'p4', name: 'Thomas', status: 'active', tableId: 't1', seat: 4, reEntries: 0, finishRank: null },
+  { id: 'p5', name: 'Inger', status: 'active', tableId: 't2', seat: 1, reEntries: 0, finishRank: null },
+  { id: 'p6', name: 'Espen', status: 'active', tableId: 't2', seat: 2, reEntries: 0, finishRank: null },
+  { id: 'p7', name: 'CK', status: 'active', tableId: 't2', seat: 3, reEntries: 0, finishRank: null },
+  { id: 'p8', name: 'Moe', status: 'active', tableId: 't2', seat: 4, reEntries: 0, finishRank: null }
 ];
 
 const INITIAL_TABLES = [
-  { id: 't1', name: 'Bord 1 (TV-bord)' },
+  { id: 't1', name: 'Bord 1 (Main table)' },
   { id: 't2', name: 'Bord 2' },
   { id: 't3', name: 'Bord 3' },
   { id: 't4', name: 'Finalebord' }
@@ -136,6 +139,9 @@ const DEFAULT_STATE = {
   reEntryStack: null, // null = følger ordinær startStack
   levels: BLIND_TEMPLATES.standard.levels,
   currentLevelIndex: 0,
+  reEntryStack: null, // null = følger ordinær startStack
+  payouts: [50, 30, 20],
+  levels: BLIND_TEMPLATES.standard.levels,
   secondsRemaining: BLIND_TEMPLATES.standard.levels[0].duration * 60,
   players: INITIAL_PLAYERS,
   tables: INITIAL_TABLES,
