@@ -404,6 +404,7 @@ export default function App() {
       reEntryMaxLevel: state.reEntryMaxLevel,
       reEntryCost: state.reEntryCost,
       reEntryStack: state.reEntryStack,
+      payouts: state.payouts,
       levels: state.levels,
       currentLevelIndex: state.currentLevelIndex,
       players: state.players,
@@ -419,6 +420,7 @@ export default function App() {
     state.reEntryMaxLevel,
     state.reEntryCost,
     state.reEntryStack,
+    state.payouts,
     state.levels,
     state.currentLevelIndex,
     state.players,
@@ -580,7 +582,19 @@ export default function App() {
   const averageStack = activePlayers.length > 0 ? totalChipsInPlay / activePlayers.length : 0;
   const totalPrizePool =
     state.players.length * state.buyIn + totalReEntriesCount * effectiveReEntryCost;
+const payoutsList = useMemo(() => {
+    const percents = Array.isArray(state.payouts) ? state.payouts : [50, 30, 20];
+    return percents.map((pct, idx) => ({
+      place: idx + 1,
+      percent: Number(pct) || 0,
+      amount: Math.round((totalPrizePool * (Number(pct) || 0)) / 100)
+    }));
+  }, [state.payouts, totalPrizePool]);
 
+  const totalPayoutPercent = useMemo(
+    () => payoutsList.reduce((acc, p) => acc + p.percent, 0),
+    [payoutsList]
+  );
   // Sjekk om bordene er ubalanserte (forskjell >= 2 spillere mellom aktive bord)
   const tableBalanceInfo = useMemo(() => {
     const countsByTable = {};
@@ -1602,6 +1616,38 @@ export default function App() {
                       </p>
                     </div>
                   </div>
+                  {/* Premiestruktur */}
+                  <div className="pt-3 border-t border-slate-800/80 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Premiestruktur ({totalPayoutPercent}%)
+                      </p>
+                      <button
+                        onClick={() => setActiveTab('structure')}
+                        className="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300"
+                      >
+                        Rediger
+                      </button>
+                    </div>
+                    <div className="space-y-1.5">
+                      {payoutsList.map((p) => (
+                        <div
+                          key={p.place}
+                          className="flex items-center justify-between bg-slate-950/70 border border-slate-800/80 px-3 py-1.5 rounded-xl text-sm"
+                        >
+                          <span className="font-bold text-slate-300">
+                            {p.place}. plass{' '}
+                            <span className="text-xs font-normal text-slate-500">
+                              ({p.percent}%)
+                            </span>
+                          </span>
+                          <span className="font-black text-amber-400">
+                            {formatNumber(p.amount)} {state.currency}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Hurtigliste for å slå ut spillere ("Bust player") */}
@@ -2415,7 +2461,94 @@ export default function App() {
                 </div>
               )}
             </div>
+{/* Premiestruktur-innstillinger */}
+            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                    <Trophy className="w-5 h-5 text-amber-400" />
+                    Premiestruktur
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    Totalt innkjøp:{' '}
+                    <strong className="text-amber-400">
+                      {formatNumber(totalPrizePool)} {state.currency}
+                    </strong>{' '}
+                    ({state.players.length} buy-ins + {totalReEntriesCount} re-entries)
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-bold border ${
+                      totalPayoutPercent === 100
+                        ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+                        : 'bg-rose-500/15 border-rose-500/30 text-rose-300'
+                    }`}
+                  >
+                    Sum: {totalPayoutPercent}%
+                  </span>
+                  <button
+                    onClick={() =>
+                      setState((prev) => ({
+                        ...prev,
+                        payouts: [...(prev.payouts || [50, 30, 20]), 0]
+                      }))
+                    }
+                    className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition"
+                  >
+                    + Plass
+                  </button>
+                </div>
+              </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {payoutsList.map((p, idx) => (
+                  <div
+                    key={p.place}
+                    className="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-2"
+                  >
+                    <div>
+                      <p className="text-xs font-bold text-slate-400">{p.place}. plass</p>
+                      <p className="text-sm font-black text-amber-400 mt-0.5">
+                        {formatNumber(p.amount)} {state.currency}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        value={p.percent}
+                        onChange={(e) => {
+                          const val = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+                          setState((prev) => {
+                            const next = [...(prev.payouts || [50, 30, 20])];
+                            next[idx] = val;
+                            return { ...prev, payouts: next };
+                          });
+                        }}
+                        className="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-right text-sm font-bold text-white focus:outline-none focus:border-emerald-500"
+                      />
+                      <span className="text-xs text-slate-400 font-bold">%</span>
+                      {payoutsList.length > 1 && (
+                        <button
+                          onClick={() =>
+                            setState((prev) => ({
+                              ...prev,
+                              payouts: (prev.payouts || []).filter((_, i) => i !== idx)
+                            }))
+                          }
+                          className="p-1 text-slate-500 hover:text-rose-400"
+                          title="Fjern plass"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
             {/* Redigerbar blindtabell */}
             <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
