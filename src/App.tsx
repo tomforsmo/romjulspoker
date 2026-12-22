@@ -1427,7 +1427,7 @@ const payoutsList = useMemo(() => {
                 </div>
 
                 {/* SELVE NEDTELLINGSKLOKKEN */}
-               <div className="my-3 sm:my-5 text-center relative z-10">
+               <div className="my-1 sm:my-2 text-center relative z-10">
                   <div
                     className={`font-mono font-black tracking-tight leading-none select-none transition-colors duration-300 text-7xl sm:text-8xl md:text-9xl ${
                       currentLevel?.isBreak
@@ -1505,7 +1505,7 @@ const payoutsList = useMemo(() => {
                 </div>
 
                 {/* KONTROLLKNAPPER FOR KLOKKE */}
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-3 relative z-10">
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-3 relative z-10">
                   <button
                     onClick={() => handleChangeLevel(-1)}
                     disabled={state.currentLevelIndex === 0}
@@ -1631,20 +1631,18 @@ const payoutsList = useMemo(() => {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
                       {payoutsList.map((p) => (
-                        <div
-                          key={p.place}
-                          className="flex items-center justify-between bg-slate-950/70 border border-slate-800/80 px-3 py-1.5 rounded-xl text-sm"
-                        >
-                          <span className="font-bold text-slate-300">
-                            {p.place}. plass{' '}
-                            <span className="text-xs font-normal text-slate-500">
-                              ({p.percent}%)
-                            </span>
-                          </span>
-                          <span className="font-black text-amber-400">
-                            {formatNumber(p.amount)} {state.currency}
-                          </span>
-                        </div>
+                       <div
+  key={p.place}
+  className="flex flex-col justify-center bg-slate-950/70 border border-slate-800/80 px-3 py-2 rounded-xl text-sm"
+>
+  <span className="font-bold text-slate-300 text-xs">
+    {p.place}. plass{' '}
+    <span className="font-normal text-slate-500">({p.percent}%)</span>
+  </span>
+  <span className="font-black text-amber-400 whitespace-nowrap mt-0.5">
+    {formatNumber(p.amount)} {state.currency}
+  </span>
+</div>
                       ))}
                     </div>
                   </div>
