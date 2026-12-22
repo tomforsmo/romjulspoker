@@ -1361,7 +1361,7 @@ const payoutsList = useMemo(() => {
             {/* Hovedgrid for Klokke + Stats */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* VENSTRE / HOVEDKOLONNE: STOR KLOKKE & BLINDS */}
-              <div className="lg:col-span-8 bg-gradient-to-b from-slate-900 to-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between relative overflow-hidden">
+              <div className="lg:col-span-7 bg-gradient-to-b from-slate-900 to-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between relative overflow-hidden">
                 {/* Dekorativ kasino-glød */}
                 <div
                   className={`absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-colors duration-700 ${
@@ -1556,7 +1556,7 @@ const payoutsList = useMemo(() => {
               </div>
 
               {/* HØYRE KOLONNE: TURNERINGSSTATISTIKK & HURTIG-UTSLÅING */}
-              <div className="lg:col-span-4 flex flex-col gap-6">
+              <div className="lg:col-span-5 flex flex-col gap-6">
                 {/* Nøkkeltall */}
                 <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl">
                   <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
@@ -1629,7 +1629,7 @@ const payoutsList = useMemo(() => {
                         Rediger
                       </button>
                     </div>
-                    <div className="space-y-1.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
                       {payoutsList.map((p) => (
                         <div
                           key={p.place}
